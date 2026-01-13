@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KonstruX - Toko Bahan Bangunan Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-hammer"></i>
+                konstruX
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Toko Bahan Bangunan Terpercaya</h1>
+        <p>Kualitas Terbaik dengan Harga Terjangkau</p>
+        <div class="search-container">
+            <input type="text" class="search-bar" id="searchInput" placeholder="Cari bahan bangunan...">
+            <button class="search-btn" onclick="searchProducts()"><i class="fas fa-search"></i> Cari</button>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Categories -->
+        <h2 style="margin-bottom: 20px;">Kategori Produk</h2>
+        <div class="categories" id="categories">
+            <div class="category-card active" onclick="filterCategory('all')">
+                <i class="fas fa-th"></i>
+                <p>Semua</p>
+            </div>
+            <div class="category-card" onclick="filterCategory('semen')">
+                <i class="fas fa-box"></i>
+                <p>Semen</p>
+            </div>
+            <div class="category-card" onclick="filterCategory('batu')">
+                <i class="fas fa-cubes"></i>
+                <p>Batu & Pasir</p>
+            </div>
+            <div class="category-card" onclick="filterCategory('besi')">
+                <i class="fas fa-tools"></i>
+                <p>Besi & Baja</p>
+            </div>
+            <div class="category-card" onclick="filterCategory('cat')">
+                <i class="fas fa-paint-roller"></i>
+                <p>Cat</p>
+            </div>
+            <div class="category-card" onclick="filterCategory('kayu')">
+                <i class="fas fa-tree"></i>
+                <p>Kayu</p>
+            </div>
+        </div>
+
+        <!-- Products -->
+        <div class="products-header">
+            <h2>Produk Kami</h2>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h2>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Cart View -->
+                <div id="cartView">
+                    <div id="cartItems"></div>
+                    <div id="cartSummary"></div>
+                </div>
+
+                <!-- Checkout Form -->
+                <div class="checkout-form" id="checkoutForm">
+                    <h3 style="margin-bottom: 20px;">Informasi Pengiriman</h3>
+                    <form id="orderForm">
+                        <div class="form-group">
+                            <label>Nama Lengkap *</label>
+                            <input type="text" id="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nomor Telepon *</label>
+                            <input type="tel" id="customerPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="customerEmail">
+                        </div>
+                        <div class="form-group">
+                            <label>Alamat Lengkap *</label>
+                            <textarea id="customerAddress" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Catatan Tambahan</label>
+                            <textarea id="orderNotes" placeholder="Contoh: Antarkan pagi hari"></textarea>
+                        </div>
+                        
+                        <h3 style="margin: 30px 0 20px 0;">Metode Pembayaran</h3>
+                        <div class="payment-methods">
+                            <div class="payment-option" onclick="selectPayment('transfer')">
+                                <i class="fas fa-university"></i>
+                                <strong>Transfer Bank</strong>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment('cod')">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <strong>Bayar di Tempat</strong>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment('ewallet')">
+                                <i class="fas fa-wallet"></i>
+                                <strong>E-Wallet</strong>
+                            </div>
+                        </div>
+                        <input type="hidden" id="paymentMethod" required>
+
+                        <div class="cart-summary" style="margin-top: 30px;">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="checkoutSubtotal">Rp 0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Ongkos Kirim:</span>
+                                <span id="checkoutShipping">Rp 0</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total:</span>
+                                <span id="checkoutTotal">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="backToCart()">
+                                <i class="fas fa-arrow-left"></i> Kembali
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-check"></i> Konfirmasi Pesanan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i>
+                    <h2>Pesanan Berhasil!</h2>
+                    <p>Terima kasih atas pesanan Anda.</p>
+                    <p>Kami akan segera menghubungi Anda untuk konfirmasi.</p>
+                    <p style="margin-top: 20px;"><strong>Nomor Order: <span id="orderNumber"></span></strong></p>
+                    <button class="btn-primary" onclick="closeSuccessMessage()" style="margin-top: 20px; max-width: 300px;">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 KonstruX. Semua Hak Dilindungi.</p>
+        <p><i class="fas fa-phone"></i> 0851-5681-0846 | <i class="fas fa-envelope"></i> KonstruX@gmail.com</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
